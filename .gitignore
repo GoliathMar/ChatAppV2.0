@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+vnv/
+venv/
+env/
+.venv/
+.CloudEnv_rev/
+CoPilot-Instructions.md
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+*.tfvars.json
+
+# Docker i OS
+.DS_Store
+Thumbs.db
+
+# Bazy danych
+db.sqlite3
+
+# Logi
+*.log
