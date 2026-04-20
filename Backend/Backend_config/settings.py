@@ -133,8 +133,14 @@ if 'S3_BUCKET_NAME' in os.environ:
     AWS_S3_REGION_NAME = os.environ.get('AWS_REGION', 'us-east-1')
     AWS_DEFAULT_ACL = None
     AWS_S3_CUSTOM_DOMAIN = f'{AWS_STORAGE_BUCKET_NAME}.s3.amazonaws.com'
-    # Wymagane przez django-storages dające wsparcie `LabInstanceProfile` z EC2:
-    # Gdy zmienne pod SP w AWS się pojawią (z LabRole) STS to wykorzysta (boto3)
+    STORAGES = {
+        "default": {
+            "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
+        },
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }
     DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
 
 CORS_ALLOW_ALL_ORIGINS = True # Dopuszczamy ruch z każdego Origna dla celów projektu laboratoryjnego

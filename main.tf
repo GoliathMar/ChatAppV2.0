@@ -52,15 +52,6 @@ data "aws_subnets" "default" {
 }
 
 # ------------------------------------------------------------------------------
-# CloudWatch Log Group
-# ------------------------------------------------------------------------------
-
-resource "aws_cloudwatch_log_group" "app_logs" {
-  name              = "/aws/elasticbeanstalk/chat-app"
-  retention_in_days = 7
-}
-
-# ------------------------------------------------------------------------------
 # S3 Bucket for Media
 # ------------------------------------------------------------------------------
 
@@ -275,6 +266,24 @@ resource "aws_elastic_beanstalk_environment" "backend_env" {
     name      = "COGNITO_APP_CLIENT_ID"
     value     = aws_cognito_user_pool_client.app_client.id
   }
+
+  setting {
+    namespace = "aws:elasticbeanstalk:cloudwatch:logs"
+    name      = "StreamLogs"
+    value     = "true"
+  }
+
+  setting {
+    namespace = "aws:elasticbeanstalk:cloudwatch:logs"
+    name      = "DeleteOnTerminate"
+    value     = "true"
+  }
+
+  setting {
+    namespace = "aws:elasticbeanstalk:cloudwatch:logs"
+    name      = "RetentionInDays"
+    value     = "7"
+  }
 }
 
 # ------------------------------------------------------------------------------
@@ -321,5 +330,23 @@ resource "aws_elastic_beanstalk_environment" "frontend_env" {
     namespace = "aws:ec2:instances"
     name      = "InstanceTypes"
     value     = "t3.micro,t2.micro"
+  }
+
+  setting {
+    namespace = "aws:elasticbeanstalk:cloudwatch:logs"
+    name      = "StreamLogs"
+    value     = "true"
+  }
+
+  setting {
+    namespace = "aws:elasticbeanstalk:cloudwatch:logs"
+    name      = "DeleteOnTerminate"
+    value     = "true"
+  }
+
+  setting {
+    namespace = "aws:elasticbeanstalk:cloudwatch:logs"
+    name      = "RetentionInDays"
+    value     = "7"
   }
 }

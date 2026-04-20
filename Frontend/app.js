@@ -1,9 +1,9 @@
 // ==========================================
 // CONFIGURATION - Update these post-deploy
 // ==========================================
-const API_URL = 'http://chat-backend-env.eba-f4hrtdpt.us-east-1.elasticbeanstalk.com/api';; // Zmień po wdrożeniu na rzeczywisty URL środowiska Backend EB np: http://chat-backend-env....elasticbeanstalk.com/api
-const USER_POOL_ID = 'us-east-1_Li1zXh02A';                 // Zmień na rzeczywiste ID User Pool (CloudFormation / Terraform output)
-const CLIENT_ID = '79d0dtbbs5qdrq22m95hk556ah';             // Zmień na rzeczywiste ID App Client
+const API_URL = 'http://chat-backend-env.eba-mtrpmehg.us-east-1.elasticbeanstalk.com/api'; // Zmień po wdrożeniu na rzeczywisty URL środowiska Backend EB np: http://chat-backend-env....elasticbeanstalk.com/api
+const USER_POOL_ID = 'us-east-1_hBnx73VKk';                 // Zmień na rzeczywiste ID User Pool (CloudFormation / Terraform output)
+const CLIENT_ID = '1f18c9kulhjin3i8lfm7kkv8kd';             // Zmień na rzeczywiste ID App Client
 const REGION = 'us-east-1';                                 // Zmień w razie innej lokalizacji
 
 // ==========================================
@@ -186,12 +186,13 @@ function loadMedia() {
                 if (item.presigned_url) {
                     const ext = item.filename ? item.filename.split('.').pop().toLowerCase() : '';
                     if (['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(ext)) {
-                        div.innerHTML += `<img src="${item.presigned_url}" alt="${item.filename}">`;
+                        div.innerHTML += `<img src="${item.presigned_url}" alt="${item.filename}" style="max-width: 100%; display: block; margin-bottom: 10px;">`;
+                        div.innerHTML += `<a href="${item.presigned_url}" target="_blank" class="download-link">Otwórz / Pobierz plik</a>`;
                     } else {
-                        div.innerHTML += `<a href="${item.presigned_url}" target="_blank">Download ${item.filename}</a>`;
+                        div.innerHTML += `<a href="${item.presigned_url}" target="_blank" class="download-link">Download ${item.filename}</a>`;
                     }
                 } else {
-                    div.innerHTML += `<span>File unavailable</span>`;
+                    div.innerHTML += `<span>File unavailable / Null URL</span>`;
                 }
 
                 mediaList.appendChild(div);
